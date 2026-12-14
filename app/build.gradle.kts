@@ -5,15 +5,15 @@ plugins {
 
 android {
     namespace = "com.sourav.livebusgietu"
-    compileSdk = 36
+    compileSdk = 37
 
 
     defaultConfig {
         applicationId = "com.sourav.livebusgietu"
         minSdk = 24
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.1.0"
+        versionCode = 8
+        versionName = "1.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -60,12 +60,12 @@ dependencies {
     implementation(libs.circleimageview)
     implementation(libs.viewpager2)
     implementation(libs.lottie)
-    implementation ("com.github.bumptech.glide:glide:5.0.5")
+    implementation ("com.github.bumptech.glide:glide:5.0.9")
     implementation(libs.firebase.inappmessaging.display)
     annotationProcessor (libs.compiler)
     implementation(libs.roundedimageview)
-    implementation(libs.play.services.auth)
-    implementation("com.google.firebase:firebase-appcheck-debug:19.0.1")
+
+    implementation("com.google.firebase:firebase-appcheck-debug:19.3.0")
     implementation("com.github.ybq:Android-SpinKit:1.4.0")
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.google.firebase:firebase-appcheck-playintegrity:19.0.1")
@@ -75,12 +75,12 @@ dependencies {
     implementation(libs.play.services.auth)
     implementation("com.google.android.play:app-update:2.1.0")
     implementation(libs.firebase.messaging)
-    implementation("com.google.android.gms:play-services-maps:19.2.0")
-    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("com.google.android.gms:play-services-maps:20.0.0")
+    implementation("com.google.android.gms:play-services-location:21.4.0")
 
 
     implementation(libs.otpview)
-    implementation(libs.appcompat)
+
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)
@@ -90,7 +90,7 @@ dependencies {
     implementation(libs.googleid)
     implementation(libs.firebase.database)
     implementation(libs.firebase.storage)
-    implementation(libs.firebase.messaging)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

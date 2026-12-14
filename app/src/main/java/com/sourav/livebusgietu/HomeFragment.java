@@ -43,7 +43,7 @@ public class HomeFragment extends Fragment {
     private TextView tvDestination; // id: destination
     private TextView tvFuel, tvCoordinates;
     private BusData lastShownBus;
-
+    private final android.os.Handler timeoutHandler = new android.os.Handler();
     private LoadingDialog loadingDialog;
 
     private DatabaseReference busDataRef;
@@ -129,15 +129,18 @@ public class HomeFragment extends Fragment {
 
 
         busDataRef = FirebaseDatabase.getInstance().getReference("busdata");
+        busDataRef.keepSynced(true);
 
 
         try {
             loadingDialog.startLoadingDiloag();
-        } catch (Exception ignored) { /* defensive - if dialog fails, continue without crash */ }
+        } catch (Exception ignored) {  }
 
         attachBusDataListener();
+        timeoutHandler.postDelayed(() -> {
+            try { loadingDialog.dismissDialog(); } catch (Exception ignored) {}
+        }, 4000);
 
-        // greeting
         fetchAndSetUserGreeting();
     }
 
@@ -578,11 +581,12 @@ public class HomeFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        timeoutHandler.removeCallbacksAndMessages(null);
         if (busDataRef != null && busDataListener != null) busDataRef.removeEventListener(busDataListener);
         try { if (loadingDialog != null) loadingDialog.dismissDialog(); } catch (Exception ignored) {}
     }
 
-    // ------------------ helper classes ------------------
+
 
     private static class Stop {
         final String name;

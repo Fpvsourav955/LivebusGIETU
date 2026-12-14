@@ -1,5 +1,5 @@
 [versions]
-agp = "9.0.1"
+agp = "9.5.3"
 circleimageview = "3.1.0"
 compiler = "5.0.5"
 firebaseAppcheckSafetynet = "17.0.1"

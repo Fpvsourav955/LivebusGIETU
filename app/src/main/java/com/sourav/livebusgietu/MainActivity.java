@@ -90,13 +90,13 @@ public class MainActivity extends AppCompatActivity {
         bottomNavigation.add(new NafisBottomNavigation.Model(TAB_MAP, R.drawable.icmap));
         bottomNavigation.add(new NafisBottomNavigation.Model(TAB_SETTINGS, R.drawable.ic_settings));
 
-        // ✅ ONLY PLACE WHERE FRAGMENTS CHANGE
+
         bottomNavigation.setOnShowListener(model -> {
             showFragment(model.getId());
             return null;
         });
 
-        // ✅ THIS IS THE FIX FOR ICON NOT SELECTED
+
         if (savedInstanceState == null) {
             bottomNavigation.show(TAB_HOME, true);
             bottomNavigation.postDelayed(() -> {
